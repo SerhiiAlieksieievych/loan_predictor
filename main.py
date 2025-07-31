@@ -26,7 +26,7 @@ print("🧯 Пропущені значення:\n", df.isnull().sum())
 sns.heatmap(df.corr(numeric_only=True), annot=True, cmap='coolwarm')
 plt.title("Кореляція між числовими ознаками")
 plt.show()
-
+df = df.drop("Loan_ID", axis=1)
 # === 4. Розділення X і y ===
 X = df.drop('Loan_Status', axis=1)
 y = df['Loan_Status']

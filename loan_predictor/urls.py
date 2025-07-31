@@ -16,8 +16,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from loan_predictor.predictor.views import predict_view, signup_view,history_view, detail_view
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('loan_predictor.predictor.urls'))
+    path('', predict_view, name='predict'),
+    path('signup/', signup_view, name='signup'),
+    path('login/', auth_views.LoginView.as_view(template_name='predictor/login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='login'), name='logout'),
+    path('history/', history_view, name='history'),
+    path('history/<int:pk>/', detail_view, name='detail'),
+
+    # 👇 щоб @login_required працював коректно:
+    path('accounts/', include([
+        path('login/', auth_views.LoginView.as_view(template_name='predictor/login.html'), name='login'),
+
+    ])),
 ]

@@ -1,0 +1,21 @@
+{% extends "predictor/base.html" %}
+{% block title %}Деталі передбачення{% endblock %}
+{% block content %}
+<h2>Деталі передбачення</h2>
+<table class="table table-bordered">
+    <tr><th>Стать</th><td>{{ prediction.gender }}</td></tr>
+    <tr><th>Одружений</th><td>{{ prediction.married }}</td></tr>
+    <tr><th>Утриманці</th><td>{{ prediction.dependents }}</td></tr>
+    <tr><th>Освіта</th><td>{{ prediction.education }}</td></tr>
+    <tr><th>Самозайнятий</th><td>{{ prediction.self_employed }}</td></tr>
+    <tr><th>Дохід заявника</th><td>{{ prediction.applicant_income }}</td></tr>
+    <tr><th>Дохід співзаявника</th><td>{{ prediction.coapplicant_income }}</td></tr>
+    <tr><th>Сума кредиту</th><td>{{ prediction.loan_amount }}</td></tr>
+    <tr><th>Термін</th><td>{{ prediction.loan_amount_term }}</td></tr>
+    <tr><th>Кредитна історія</th><td>{{ prediction.credit_history }}</td></tr>
+    <tr><th>Тип житла</th><td>{{ prediction.property_area }}</td></tr>
+    <tr><th>Результат</th><td><strong>{{ prediction.result }}</strong></td></tr>
+    <tr><th>Дата</th><td>{{ prediction.timestamp }}</td></tr>
+</table>
+<a class="btn btn-secondary" href="{% url 'history' %}">Назад до історії</a>
+{% endblock %}

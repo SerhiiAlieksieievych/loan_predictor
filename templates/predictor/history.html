@@ -1,0 +1,15 @@
+{% extends "predictor/base.html" %}
+{% block title %}Історія{% endblock %}
+{% block content %}
+<h2>Історія ваших передбачень</h2>
+<ul class="list-group">
+  {% for item in predictions %}
+    <li class="list-group-item d-flex justify-content-between">
+        <span>{{ item.timestamp|date:"Y-m-d H:i" }} — <strong>{{ item.result }}</strong></span>
+        <a href="{% url 'detail' item.pk %}" class="btn btn-sm btn-outline-primary">Деталі</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item">Поки що немає передбачень.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
