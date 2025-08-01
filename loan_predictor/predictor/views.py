@@ -6,7 +6,40 @@ from .models import Prediction
 import joblib
 import pandas as pd
 
-model = joblib.load("model.pkl")
+model = joblib.load('model.pkl')
+
+# Список полів та їх типів
+FIELDS = [
+    ('Стать', 'Gender', 'select'),
+    ('Одружений', 'Married', 'select'),
+    ('Утриманці', 'Dependents', 'select'),
+    ('Освіта', 'Education', 'select'),
+    ('Самозайнятий', 'Self_Employed', 'select'),
+    ('Дохід заявника', 'ApplicantIncome', 'number'),
+    ('Дохід співзаявника', 'CoapplicantIncome', 'number'),
+    ('Сума кредиту', 'LoanAmount', 'number'),
+    ('Термін кредиту', 'Loan_Amount_Term', 'number'),
+    ('Кредитна історія', 'Credit_History', 'select'),
+    ('Тип житла', 'Property_Area', 'select')
+]
+
+TYPE_CASTS = {
+    'ApplicantIncome': int,
+    'CoapplicantIncome': float,
+    'LoanAmount': float,
+    'Loan_Amount_Term': float,
+    'Credit_History': float
+}
+
+ENCODE = {
+    'Gender': {'Male': 1, 'Female': 0},
+    'Married': {'Yes': 1, 'No': 0},
+    'Dependents': {'0': 0, '1': 1, '2': 2, '3+': 3},
+    'Education': {'Graduate': 1, 'Not Graduate': 0},
+    'Self_Employed': {'Yes': 1, 'No': 0},
+    'Property_Area': {'Urban': 2, 'Semiurban': 1, 'Rural': 0}
+}
+
 
 def signup_view(request):
     if request.method == 'POST':
@@ -21,42 +54,50 @@ def signup_view(request):
 
 @login_required
 def predict_view(request):
-    if request.method == 'POST':
-        data = {
-            'Gender': request.POST['Gender'],
-            'Married': request.POST['Married'],
-            'Dependents': request.POST['Dependents'],
-            'Education': request.POST['Education'],
-            'Self_Employed': request.POST['Self_Employed'],
-            'ApplicantIncome': float(request.POST['ApplicantIncome']),
-            'CoapplicantIncome': float(request.POST['CoapplicantIncome']),
-            'LoanAmount': float(request.POST['LoanAmount']),
-            'Loan_Amount_Term': float(request.POST['Loan_Amount_Term']),
-            'Credit_History': float(request.POST['Credit_History']),
-            'Property_Area': request.POST['Property_Area']
-        }
-        df = pd.DataFrame([data])
-        df['Loan_ID'] = 'TEMP123'  # тимчасовий патч
-        prediction = model.predict(df)[0]
+    context = {'fields': FIELDS}
 
-        # Зберігаємо в БД
-        Prediction.objects.create(
-            user=request.user,
-            gender=data['Gender'],
-            married=data['Married'],
-            dependents=data['Dependents'],
-            education=data['Education'],
-            self_employed=data['Self_Employed'],
-            applicant_income=data['ApplicantIncome'],
-            coapplicant_income=data['CoapplicantIncome'],
-            loan_amount=data['LoanAmount'],
-            loan_amount_term=data['Loan_Amount_Term'],
-            credit_history=data['Credit_History'],
-            property_area=data['Property_Area'],
-            result=prediction
-        )
-        return render(request, 'predictor/result.html', {'result': prediction})
-    return render(request, 'predictor/form.html')
+    if request.method == 'POST':
+        try:
+            raw = {
+                'Gender': request.POST['Gender'],
+                'Married': request.POST['Married'],
+                'Dependents': request.POST['Dependents'],
+                'Education': request.POST['Education'],
+                'Self_Employed': request.POST['Self_Employed'],
+                'ApplicantIncome': int(request.POST['ApplicantIncome']),
+                'CoapplicantIncome': float(request.POST['CoapplicantIncome']),
+                'LoanAmount': float(request.POST['LoanAmount']),
+                'Loan_Amount_Term': float(request.POST['Loan_Amount_Term']),
+                'Credit_History': float(request.POST['Credit_History']),
+                'Property_Area': request.POST['Property_Area'],
+            }
+
+            df = pd.DataFrame([raw])
+            prediction = model.predict(df)[0]
+            result = "Схвалено ✅" if prediction == 'Y' else "Відхилено ❌"
+
+            instance = Prediction.objects.create(
+                user=request.user,
+                gender=raw['Gender'],
+                married=raw['Married'],
+                dependents=raw['Dependents'],
+                education=raw['Education'],
+                self_employed=raw['Self_Employed'],
+                applicant_income=raw['ApplicantIncome'],
+                coapplicant_income=raw['CoapplicantIncome'],
+                loan_amount=raw['LoanAmount'],
+                loan_amount_term=raw['Loan_Amount_Term'],
+                credit_history=raw['Credit_History'],
+                property_area=raw['Property_Area'],
+                result=result
+            )
+
+            return redirect('detail', pk=instance.pk)
+
+        except Exception as e:
+            context['error'] = f"Помилка при обробці: {e}"
+
+    return render(request, 'predictor/form.html', context)
 
 @login_required
 def history_view(request):

@@ -1,4 +1,4 @@
-{% extends "predictor/base.html" %}
+{% extends "base.html" %}
 {% block title %}Деталі передбачення{% endblock %}
 {% block content %}
 <h2>Деталі передбачення</h2>
@@ -17,5 +17,5 @@
     <tr><th>Результат</th><td><strong>{{ prediction.result }}</strong></td></tr>
     <tr><th>Дата</th><td>{{ prediction.timestamp }}</td></tr>
 </table>
-<a class="btn btn-secondary" href="{% url 'history' %}">Назад до історії</a>
+<a href="{% url 'predict' %}" class="btn btn-success">Нове передбачення</a>
 {% endblock %}

@@ -1,41 +1,30 @@
-{% extends "predictor/base.html" %}
+{% extends "base.html" %}
 {% block title %}Передбачення{% endblock %}
+
 {% block content %}
 <h2>Передбачення кредиту</h2>
 <form method="post">
     {% csrf_token %}
-    {% for label, name, type in [
-        ('Стать', 'Gender', 'select'),
-        ('Одружений', 'Married', 'select'),
-        ('Утриманці', 'Dependents', 'select'),
-        ('Освіта', 'Education', 'select'),
-        ('Самозайнятий', 'Self_Employed', 'select'),
-        ('Дохід заявника', 'ApplicantIncome', 'number'),
-        ('Дохід співзаявника', 'CoapplicantIncome', 'number'),
-        ('Сума кредиту', 'LoanAmount', 'number'),
-        ('Термін кредиту', 'Loan_Amount_Term', 'number'),
-        ('Кредитна історія', 'Credit_History', 'select'),
-        ('Тип житла', 'Property_Area', 'select')
-    ] %}
+    {% for label, name, type in fields %}
         <div class="mb-3">
             <label>{{ label }}</label>
             {% if type == 'select' %}
-            <select class="form-select" name="{{ name }}" required>
-                <option value="">Оберіть</option>
-                {% if name == "Gender" %}<option>Male</option><option>Female</option>{% endif %}
-                {% if name == "Married" %}<option>Yes</option><option>No</option>{% endif %}
-                {% if name == "Dependents" %}
-                    <option>0</option><option>1</option><option>2</option><option>3+</option>
-                {% endif %}
-                {% if name == "Education" %}<option>Graduate</option><option>Not Graduate</option>{% endif %}
-                {% if name == "Self_Employed" %}<option>Yes</option><option>No</option>{% endif %}
-                {% if name == "Credit_History" %}<option value="1.0">Так</option><option value="0.0">Ні</option>{% endif %}
-                {% if name == "Property_Area" %}
-                    <option>Urban</option><option>Rural</option><option>Semiurban</option>
-                {% endif %}
-            </select>
+                <select class="form-select" name="{{ name }}" required>
+                    <option value="">Оберіть</option>
+                    {% if name == "Gender" %}<option>Male</option><option>Female</option>{% endif %}
+                    {% if name == "Married" %}<option>Yes</option><option>No</option>{% endif %}
+                    {% if name == "Dependents" %}
+                        <option>0</option><option>1</option><option>2</option><option>3+</option>
+                    {% endif %}
+                    {% if name == "Education" %}<option>Graduate</option><option>Not Graduate</option>{% endif %}
+                    {% if name == "Self_Employed" %}<option>Yes</option><option>No</option>{% endif %}
+                    {% if name == "Credit_History" %}<option value="1.0">Так</option><option value="0.0">Ні</option>{% endif %}
+                    {% if name == "Property_Area" %}
+                        <option>Urban</option><option>Rural</option><option>Semiurban</option>
+                    {% endif %}
+                </select>
             {% else %}
-            <input type="{{ type }}" name="{{ name }}" class="form-control" required>
+                <input type="{{ type }}" name="{{ name }}" class="form-control" required>
             {% endif %}
         </div>
     {% endfor %}
