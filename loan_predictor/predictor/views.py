@@ -32,13 +32,14 @@ TYPE_CASTS = {
 }
 
 ENCODE = {
-    'Gender': {'Male': 1, 'Female': 0},
-    'Married': {'Yes': 1, 'No': 0},
+    'Gender': {'Чоловіча': 1, 'Жіноча': 0},
+    'Married': {'Так': 1, 'Ні': 0},
     'Dependents': {'0': 0, '1': 1, '2': 2, '3+': 3},
-    'Education': {'Graduate': 1, 'Not Graduate': 0},
-    'Self_Employed': {'Yes': 1, 'No': 0},
-    'Property_Area': {'Urban': 2, 'Semiurban': 1, 'Rural': 0}
+    'Education': {'Вища': 1, 'Без вищої': 0},
+    'Self_Employed': {'Так': 1, 'Ні': 0},
+    'Property_Area': {'Міська': 2, 'Передмістя': 1, 'Сільська': 0}
 }
+
 
 
 def signup_view(request):

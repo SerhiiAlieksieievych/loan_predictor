@@ -1,33 +1,96 @@
 {% extends "base.html" %}
-{% block title %}Передбачення{% endblock %}
+{% block title %}Передбачення кредиту{% endblock %}
 
 {% block content %}
-<h2>Передбачення кредиту</h2>
+<h2 class="mb-4">Форма передбачення результату кредиту</h2>
 <form method="post">
     {% csrf_token %}
-    {% for label, name, type in fields %}
-        <div class="mb-3">
-            <label>{{ label }}</label>
-            {% if type == 'select' %}
-                <select class="form-select" name="{{ name }}" required>
-                    <option value="">Оберіть</option>
-                    {% if name == "Gender" %}<option>Male</option><option>Female</option>{% endif %}
-                    {% if name == "Married" %}<option>Yes</option><option>No</option>{% endif %}
-                    {% if name == "Dependents" %}
-                        <option>0</option><option>1</option><option>2</option><option>3+</option>
-                    {% endif %}
-                    {% if name == "Education" %}<option>Graduate</option><option>Not Graduate</option>{% endif %}
-                    {% if name == "Self_Employed" %}<option>Yes</option><option>No</option>{% endif %}
-                    {% if name == "Credit_History" %}<option value="1.0">Так</option><option value="0.0">Ні</option>{% endif %}
-                    {% if name == "Property_Area" %}
-                        <option>Urban</option><option>Rural</option><option>Semiurban</option>
-                    {% endif %}
-                </select>
-            {% else %}
-                <input type="{{ type }}" name="{{ name }}" class="form-control" required>
-            {% endif %}
-        </div>
-    {% endfor %}
-    <button class="btn btn-success">Передбачити</button>
+    <div class="mb-3">
+        <label class="form-label" for="Gender">Стать</label>
+        <select class="form-select" name="Gender" id="Gender" required>
+            <option value="">Оберіть</option>
+            <option>Чоловіча</option>
+            <option>Жіноча</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="Married">Сімейний стан</label>
+        <select class="form-select" name="Married" id="Married" required>
+            <option value="">Оберіть</option>
+            <option>Так</option>
+            <option>Ні</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="Dependents">Кількість утриманців</label>
+        <select class="form-select" name="Dependents" id="Dependents" required>
+            <option value="">Оберіть</option>
+            <option>0</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3+</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="Education">Освіта</label>
+        <select class="form-select" name="Education" id="Education" required>
+            <option value="">Оберіть</option>
+            <option>Вища</option>
+            <option>Без вищої</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="Self_Employed">Самозайнятість</label>
+        <select class="form-select" name="Self_Employed" id="Self_Employed" required>
+            <option value="">Оберіть</option>
+            <option>Так</option>
+            <option>Ні</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="ApplicantIncome">Дохід заявника</label>
+        <input type="number" name="ApplicantIncome" id="ApplicantIncome" class="form-control" required placeholder="У рупіях на місяць (наприклад, 5000)">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="CoapplicantIncome">Дохід співзаявника</label>
+        <input type="number" name="CoapplicantIncome" id="CoapplicantIncome" class="form-control" required placeholder="У рупіях на місяць (наприклад, 2000)">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="LoanAmount">Сума кредиту</label>
+        <input type="number" name="LoanAmount" id="LoanAmount" class="form-control" required placeholder="У тисячах рупій (наприклад, 100 = ₹100,000)">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="Loan_Amount_Term">Термін кредиту</label>
+        <input type="number" name="Loan_Amount_Term" id="Loan_Amount_Term" class="form-control" required placeholder="У місяцях (наприклад, 360 = 30 років)">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="Credit_History">Кредитна історія</label>
+        <select class="form-select" name="Credit_History" id="Credit_History" required>
+            <option value="">Оберіть</option>
+            <option value="1.0">Позитивна</option>
+            <option value="0.0">Негативна</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="Property_Area">Тип місцевості</label>
+        <select class="form-select" name="Property_Area" id="Property_Area" required>
+            <option value="">Оберіть</option>
+            <option>Міська</option>
+            <option>Сільська</option>
+            <option>Передмістя</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Передбачити</button>
 </form>
 {% endblock %}
